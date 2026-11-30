@@ -1,0 +1,1 @@
+{"hosts": ["openb-node-0356", "openb-node-1328", "openb-node-0519", "openb-node-0244"], "devices": ["V100M16", "A10", "P100", "T4", "T4"], "cpu": 248000, "memory": 1667072}

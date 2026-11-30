@@ -1,0 +1,5 @@
+name,cpu_milli,memory_mib,num_gpu,gpu_milli,gpu_spec,qos,creation_time,scheduled_time,deletion_time
+example-a,16000,8192,1,650,V100M32,BE,0,0,360
+example-b,16000,8192,1,650,V100M32,Burstable,0,0,120
+example-c,8000,8192,1,500,V100M32,LS,1,120,240
+example-cpu,8000,4096,0,0,,LS,2,2,62

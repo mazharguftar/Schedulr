@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+frontend/node_modules/
+.env
+frontend/.env
+data/checkpoints/experiments.sqlite
+data/checkpoints/experiments.sqlite-shm
+data/checkpoints/experiments.sqlite-wal
+frontend/public/paper/fig*.png
+frontend/dist/paper/fig*.png
