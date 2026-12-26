@@ -45,7 +45,7 @@ Data sources: [Alibaba GPU cluster trace](https://github.com/alibaba/clusterdata
 
 ## Paper and reference results
 
-He et al. studied real-time CPU/GPU scheduling and offloading in a heterogeneous IoT system. Their scalability experiment compared four algorithms on 1,000 devices over 300 arrival slots. Figure 9a reports the first four rows below. The remaining rows come from this project's scale simulator using the released trace, the bundled actor and geometry seed 42. [Original paper in IEEE Transactions on Mobile Computing](https://doi.org/10.1109/TMC.2025.3593250).
+He et al. studied real-time CPU/GPU scheduling and offloading in a heterogeneous IoT system. Their scalability experiment compared four algorithms on 1,000 devices over 300 arrival slots. Figure 9a reports the first four rows below. The final two rows are archived runs from this project's scale simulator using the released trace, the bundled actor and geometry seed 42. [Original paper in IEEE Transactions on Mobile Computing](https://doi.org/10.1109/TMC.2025.3593250).
 
 | Source | Policy | Last completion (s) | Offloaded requests | Mean GPU fragmentation¹ | Late completions |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -59,6 +59,22 @@ He et al. studied real-time CPU/GPU scheduling and offloading in a heterogeneous
 ¹ The local mean covers the first 300 seconds using the reconstruction of Equations 10–11. A dash indicates that Figure 9a does not report that value.
 
 Both local policies completed all 180,197 released requests. The article reports 180,198. The local baseline finished 3.96 seconds later than the published baseline and offloaded 9.79 percentage points fewer requests. The deadline extension shortened the local run by 5.83 seconds while increasing fragmentation and late completions. The authors’ release contains partial learning code. These single-seed results characterize this reconstruction; the full trace also overlaps the actor's training interval.
+
+### Final experiment: Deadline + DQN + MA-LHTO
+
+The final project report compares three policies on the same 180,197 requests from 1,000 devices across five edge stations (300 arrival slots, geometry seed 42). All three rows below use the same NumPy inference path. The hybrid keeps the deadline policy’s decision about which requests to offload. For each edge assignment, it has a 50% chance to review the destination using a frozen DQN score and station load.
+
+| Metric | MA-LHTO reconstruction | Deadline + MA-LHTO | Deadline + DQN + MA-LHTO |
+| --- | ---: | ---: | ---: |
+| Mean edge GPU fragmentation | 6.73% | 11.29% | **6.07%** |
+| Mean edge GPU allocation | 11.08% | 12.07% | 10.40% |
+| Requests offloaded | 73.92% | 76.51% | 76.51% |
+| Mean arrival-to-completion delay | 1.54 s | 1.66 s | 1.10 s |
+| Late completions | 8,537 | 8,130 | 2,665 |
+| Last completion | 315.03 s | 317.37 s | 309.19 s |
+| Completed requests | 180,197 | 180,197 | 180,197 |
+
+**What changed:** With the same requests offloaded, the hybrid reduced mean fragmentation from **11.29% to 6.07%** and recorded **5,465 fewer late completions** than Deadline + MA-LHTO. Mean edge GPU allocation also fell, from 12.07% to 10.40%. The 50% review setting gave the lowest fragmentation among the settings tested on this trace. The workload overlaps the actor’s training interval, and the experiment measures the combined effect of DQN scoring and load-aware placement. Performance on new traces and the separate contribution of each component remain open questions.
 
 ## Reading the charts
 
