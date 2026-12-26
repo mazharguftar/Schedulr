@@ -1,5 +1,7 @@
 # Schedulr
 
+Built by [Mazhar Guftar](https://github.com/mazharguftar).
+
 Schedulr is a local research simulator for scheduling CPU and GPU workloads. It answers two questions: which waiting task should run next, and where can it run without stranding GPU capacity? A React dashboard shows the decisions made by a Python event simulator. LightGBM supplies runtime estimates for fleet scheduling, and PyTorch supplies the learned policies.
 
 ## Run locally
